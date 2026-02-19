@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DriveFuture 2026 - Interactive Driving Test</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for futuristic typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dark-mode">
+    <div class="app-container">
+        <!-- Navigation / Header -->
+        <header class="main-header glass-panel">
+            <div class="logo">
+                <i class="fa-solid fa-car-side"></i>
+                <span>Drive<span class="highlight">Future</span></span>
+            </div>
+            <button id="theme-toggle" class="theme-btn" aria-label="Toggle Day/Night Mode">
+                <i class="fa-regular fa-moon"></i>
+            </button>
+        </header>
+
+        <!-- Main Content Area -->
+        <main id="main-content">
+            <!-- 1. Landing Page -->
+            <section id="home-section" class="active-section">
+                <div class="hero-content">
+                    <h1 class="glitch" data-text="READY TO DRIVE?">READY TO DRIVE?</h1>
+                    <p class="subtitle">Experience the next generation of driving interactively.</p>
+                    <button id="start-btn" class="cta-btn">
+                        <span class="btn-text">START TEST</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                </div>
+                <!-- Background is handled via CSS -->
+            </section>
+
+            <!-- 2. Loading Screen -->
+            <section id="loading-section" class="hidden-section">
+                <div class="loading-container">
+                    <div class="car-loader">
+                        <i class="fa-solid fa-car-sport"></i>
+                        <div class="speed-lines"></div>
+                    </div>
+                    <div class="loading-text">INITIALIZING SYSTEM...</div>
+                    <div class="progress-bar-container glass-panel">
+                        <div class="progress-bar-fill"></div>
+                    </div>
+                    <div class="loading-percentage">0%</div>
+                </div>
+            </section>
+
+            <!-- 3. Dashboard (Ticket Selection) -->
+            <section id="dashboard-section" class="hidden-section">
+                <div class="dashboard-layout">
+                    <aside class="sidebar glass-panel">
+                        <div class="user-profile">
+                            <div class="avatar"><i class="fa-solid fa-user-astronaut"></i></div>
+                            <h3>Candidate</h3>
+                            <p>Status: <span class="status-ready">Ready</span></p>
+                        </div>
+                        <nav>
+                            <ul>
+                                <li class="active-nav"><i class="fa-solid fa-ticket"></i> Tickets</li>
+                                <li><i class="fa-solid fa-chart-line"></i> Stats</li>
+                                <li><i class="fa-solid fa-gear"></i> Settings</li>
+                            </ul>
+                        </nav>
+                    </aside>
+                    <div class="tickets-container">
+                        <h2>Select Your Test Ticket</h2>
+                        <div class="tickets-grid" id="tickets-grid">
+                            <!-- Tickets will be injected here via JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. Testing System (Quiz) -->
+            <section id="quiz-section" class="hidden-section">
+                <div class="quiz-container glass-panel">
+                    <div class="quiz-header">
+                        <div class="progress-indicator">
+                            Question <span id="current-q-num">1</span> / <span id="total-q-num">10</span>
+                        </div>
+                        <div class="timer">
+                            <i class="fa-regular fa-clock"></i> <span id="time-remaining">15:00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="question-area">
+                        <div class="scenario-image" id="q-image">
+                            <!-- Image injected via JS -->
+                            <div class="placeholder-image"><i class="fa-solid fa-image"></i> Scenario Image</div>
+                        </div>
+                        <h3 class="question-text" id="q-text">Loading Question...</h3>
+                    </div>
+
+                    <div class="options-grid" id="options-container">
+                        <!-- Options injected via JS -->
+                    </div>
+
+                    <div class="quiz-footer">
+                        <button id="next-q-btn" class="nav-btn" disabled>Next Question <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. Results Page -->
+            <section id="results-section" class="hidden-section">
+                <div class="results-card glass-panel">
+                    <div class="score-circle">
+                        <svg viewBox="0 0 36 36" class="circular-chart">
+                            <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            <path class="circle" id="score-circle-path" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            <text x="18" y="20.35" class="percentage" id="score-text">0%</text>
+                        </svg>
+                    </div>
+                    <h2 id="result-title">Test Completed</h2>
+                    <p id="result-message">Analyzing performance...</p>
+                    
+                    <div class="result-actions">
+                        <button id="retake-btn" class="action-btn outline"><i class="fa-solid fa-rotate-right"></i> Retake Test</button>
+                        <button id="home-return-btn" class="action-btn filled"><i class="fa-solid fa-house"></i> Back to Home</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
